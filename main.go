@@ -4,6 +4,10 @@ import (
 	"fmt"
 )
 
+func greeting() string {
+	return "Hello, world!"
+}
+
 func main() {
-	fmt.Println("Hello, world!")
+	fmt.Println(greeting())
 }

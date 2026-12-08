@@ -19,4 +19,7 @@ jobs:
       - uses: DeterminateSystems/magic-nix-cache-action@main
 
       - run: nix develop -c go version
+      - run: nix develop -c go vet ./...
+      - run: nix develop -c go test -v ./...
+      - run: nix flake check
       - run: nix run
