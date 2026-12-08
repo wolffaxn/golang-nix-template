@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Modernized `flake.nix` to use `packages.default` (`pkgs.buildGoModule` with `vendorHash = null` and `meta.mainProgram`) and `devShells.default`.
 - Updated supported Nix systems in `flake.nix` to `x86_64-linux`, `aarch64-linux`, and `aarch64-darwin` (removed invalid `arm64-linux`).
-- Read full version string from `VERSION` in `flake.nix` via `pkgs.lib.trim` instead of truncating with `majorMinor`.
+- Read full version string from `VERSION` in `flake.nix` via `pkgs.lib.fileContents` instead of truncating with `majorMinor`.
 - Adjusted Dependabot schedule for `github-actions` from `daily` to `weekly` (Mondays at 06:00) to align with the 7-day cooldown.
 
 ### Fixed

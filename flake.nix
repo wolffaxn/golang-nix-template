@@ -12,7 +12,7 @@
         pkgs = import nixpkgs {
           inherit system;
         };
-        version = pkgs.lib.trim (builtins.readFile ./VERSION);
+        version = pkgs.lib.fileContents ./VERSION;
       in
       {
         # for `nix build` & `nix run`
