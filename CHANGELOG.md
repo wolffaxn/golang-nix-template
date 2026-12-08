@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Updated Go version in `go.mod` from `1.22.3` to `1.27`.
+- Updated Go version in `go.mod` from `1.22.3` to `1.27.0`.
 
 ### Fixed
 
