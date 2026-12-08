@@ -7,38 +7,28 @@
   };
 
   outputs = { self, nixpkgs, flake-utils }:
-    flake-utils.lib.eachSystem [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" "arm64-linux" ] (system:
+    flake-utils.lib.eachSystem [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ] (system:
       let
-        pkgs = (import nixpkgs) {
+        pkgs = import nixpkgs {
           inherit system;
         };
-        version = pkgs.lib.versions.majorMinor (builtins.readFile ./VERSION);
+        version = pkgs.lib.trim (builtins.readFile ./VERSION);
       in
-      rec {
+      {
         # for `nix build` & `nix run`
-        defaultPackage = pkgs.stdenv.mkDerivation {
-          name = "hello";
-          version = version;
+        packages.default = pkgs.buildGoModule {
+          pname = "hello";
+          inherit version;
 
           src = ./.;
+          vendorHash = null;
 
-          buildInputs = with pkgs; [ go ];
-
-          buildPhase = ''
-            echo "Building Hello World version ${version}"
-            export GOCACHE=$(mktemp -d)
-            go build -o hello main.go
-          '';
-
-          installPhase = ''
-            mkdir -p $out/bin
-            install -t $out/bin hello
-          '';
+          meta.mainProgram = "hello";
         };
 
         # for `nix develop`
-        devShell = pkgs.mkShell {
-          nativeBuildInputs = with pkgs; [ go ];
+        devShells.default = pkgs.mkShell {
+          packages = with pkgs; [ go ];
         };
       }
     );
