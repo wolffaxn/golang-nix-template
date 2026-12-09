@@ -6,7 +6,7 @@ Instructions and context for AI coding agents working in this repository.
 
 `golang-nix-template` is a minimal template for building Go applications reproducibly with **Nix Flakes** and packaging them into minimal `FROM scratch` Docker images.
 
-- **Language:** Go (`go.mod`, currently `go 1.22.3`, module `hello`)
+- **Language:** Go (`go.mod`, currently `go 1.27.0`, module `hello`)
 - **Build & Dev Environment:** Nix Flakes (`flake.nix`, `flake.lock`) with `direnv` support (`.envrc`)
 - **Containerization:** Multi-stage `Dockerfile` (Nix builder -> `scratch` runtime image) wrapped by `Makefile`
 - **CI/CD:** GitHub Actions (`.github/workflows/ci.yml`, `.github/workflows/flake.yml`) and Dependabot (`.github/dependabot.yml`)
